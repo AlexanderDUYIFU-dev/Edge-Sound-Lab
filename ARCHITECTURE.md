@@ -1,0 +1,2 @@
+# Experimental boundaries
+Separate recording-level detection, time windows, two-channel bearing and image-plane pose geometry. Build a small supervised CNN with independent validation selection and held-out machine groups. Start with generated data, then measure real pump recordings separately. Keep files and checkpoints local. Export a fixed-window ONNX graph and test numerical agreement on CPU. No edge hardware or camera is assumed.

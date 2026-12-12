@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-sound-lab"
+version = "1.0.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "torch==2.8.0","torchaudio==2.8.0","numpy>=2,<2.4","scipy>=1.15,<2",
+  "matplotlib>=3.10,<4","soundfile>=0.13,<1","scikit-learn>=1.6,<2",
+  "psutil>=7,<8","onnx>=1.18,<1.21","onnxruntime>=1.22,<2"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "--basetemp=.pytest_cache/run-tmp"
