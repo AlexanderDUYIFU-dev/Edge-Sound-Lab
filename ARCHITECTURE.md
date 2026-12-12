@@ -1,2 +1,8 @@
 # Experimental boundaries
 Separate recording-level detection, time windows, two-channel bearing and image-plane pose geometry. Build a small supervised CNN with independent validation selection and held-out machine groups. Start with generated data, then measure real pump recordings separately. Keep files and checkpoints local. Export a fixed-window ONNX graph and test numerical agreement on CPU. No edge hardware or camera is assumed.
+
+## Contracts
+- Dataset filenames encode class, ID and recording number. Reject repeated decoded tensors. A manifest fixes group assignment before exposure to train, validation or test. Labels attach to whole recordings. Training windows inherit weak labels.
+- Inputs are [B,1,48,101] log-Mel powers in dB, computed from 16 kHz audio with a 400-sample Hann window, 160-sample hop and 512-point FFT. Model buffers hold training normalization. Three convolution / batch normalization / ReLU / pooling blocks yield [B,16,6,12]. Average time, flatten and map to one logit. Average sigmoid outputs per file. Select the checkpoint by validation BCE. The separate time detector takes a quarter-second step and unions positive windows.
+- In the array branch, channel two delayed relative to one means positive angle. Apply a 16× interpolated inverse FFT to the unit cross spectrum and search within the maximum physical delay. A distance difference defines a reference projection. Absolute error is measured in this bounded −90° to 90° interval.
+- Pose uses the perpendicular head-to-floor distance divided by projected skeleton length. The heuristic requires height below 0.35, torso tilt above 55° and, when a baseline is given, drop above 0.3. This does not estimate physical height.
