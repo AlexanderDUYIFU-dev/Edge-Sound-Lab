@@ -19,4 +19,5 @@ test = ["pytest>=8,<10"]
 where = ["src"]
 
 [tool.pytest.ini_options]
-addopts = "--basetemp=.pytest_cache/run-tmp"
+addopts = "--basetemp=.pytest-tmp"
+

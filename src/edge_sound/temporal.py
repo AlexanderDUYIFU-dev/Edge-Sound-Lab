@@ -38,7 +38,7 @@ def detect(path,checkpoint,out):
     (out/"intervals.json").write_text(json.dumps(result,indent=2))
     fig,axes = plt.subplots(3,1,figsize=(10,6),sharex=True,layout="constrained",
                             gridspec_kw={"height_ratios":[1,2,1]})
-    fig.suptitle(path.name+"   /   channel 1",loc="left",fontsize=14,fontweight="bold")
+    fig.suptitle(path.name+"   /   channel 1",x=.075,ha="left",fontsize=14,fontweight="bold")
     axes[0].plot(np.arange(len(audio))/SR,audio.numpy(),lw=.4,color="#105e66")
     axes[0].set_ylabel("Amplitude")
     spec = 10*torch.log10(MEL(audio if len(audio)>256 else clips[0]).clamp_min(1e-10))
@@ -54,3 +54,4 @@ def detect(path,checkpoint,out):
     plt.close(fig)
     print(path.name,spans)
     return result
+
